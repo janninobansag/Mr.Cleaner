@@ -1,12 +1,14 @@
 # Mr.Cleaner
 
+[![Download Mr.Cleaner ZIP](https://img.shields.io/badge/Download-Mr.Cleaner%20ZIP-00B8D9?style=for-the-badge)](https://github.com/janninobansag/Mr.Cleaner/archive/refs/heads/main.zip)
+
 ![Mr.Cleaner icon](cleaner.png)
 
 A small Windows batch utility that clears the contents of your user Temp folder, Windows Temp, and Windows Prefetch. It leaves the folders themselves in place. Files in use or protected by Windows may remain.
 
 ## Run it
 
-1. Download the repository and keep its files together.
+1. Click the download button above, extract the ZIP, and keep its files together.
 2. Double-click `clean_temp.bat` to clean the folders you can access.
 3. To include protected items in Windows Temp and Prefetch, right-click `clean_temp.bat` and choose **Run as administrator**.
 
