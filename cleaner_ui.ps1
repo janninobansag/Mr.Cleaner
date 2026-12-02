@@ -17,9 +17,103 @@ $script:links = 0
 $script:currentLabel = ''
 $script:stageTotal = 0
 $script:stageDone = 0
+$script:catsEnabled = $script:interactive
+$script:catFrame = 0
+$script:lastCatFrame = -1000
+$script:catLayout = $null
+$script:catFrames = @(
+    @{ Lines = @('  /\_/\  ', ' ( o.o ) ', ' /|   |\ ', '  |   |  ', '  /   \  ') }
+    @{ Lines = @('  /\_/\  ', ' ( ^.^ ) ', ' \|   |/ ', '  |   |  ', '   / \   ') }
+    @{ Lines = @('  /\_/\  ', ' ( o.o ) ', ' \|   |\ ', '  |   |  ', '  /   \  ') }
+    @{ Lines = @('  /\_/\  ', ' ( ^.^ ) ', ' /|   |/ ', '  |   |  ', '   / \   ') }
+)
 
 function Get-CleanerWidth {
     try { return [Math]::Max(1, [Console]::WindowWidth) } catch { return 80 }
+}
+
+function Get-CleanerCatLayout {
+    if (-not $script:catsEnabled) { return $null }
+    try {
+        $width = [Console]::WindowWidth
+        $height = [Console]::WindowHeight
+        $catWidth = 11
+        $catHeight = 5
+        $centerWidth = 56
+        $gutter = [Math]::Floor(($width - $centerWidth) / 2)
+        if ($width -lt 88 -or $height -lt 20 -or $gutter -lt ($catWidth + 3)) { return $null }
+
+        $leftX = [Math]::Floor(($gutter - $catWidth) / 2)
+        return @{
+            LeftX = $leftX
+            RightX = $width - $leftX - $catWidth
+            Top = [Console]::WindowTop + [Math]::Min(10, [Math]::Floor(($height - $catHeight) / 2))
+            Width = $catWidth
+            Height = $catHeight
+        }
+    } catch {
+        return $null
+    }
+}
+
+function Clear-CleanerCats {
+    param($Layout)
+    if ($null -eq $Layout) { return }
+    try {
+        $top = [Console]::WindowTop
+        $bottom = $top + [Console]::WindowHeight
+        if ($Layout.Top -lt $top -or ($Layout.Top + $Layout.Height) -gt $bottom) { return }
+        $savedX = [Console]::CursorLeft
+        $savedY = [Console]::CursorTop
+        foreach ($x in @($Layout.LeftX, $Layout.RightX)) {
+            for ($row = 0; $row -lt $Layout.Height; $row++) {
+                [Console]::SetCursorPosition($x, $Layout.Top + $row)
+                [Console]::Write(' ' * $Layout.Width)
+            }
+        }
+        [Console]::SetCursorPosition($savedX, $savedY)
+    } catch { }
+}
+
+function Update-CleanerCats {
+    param([switch]$Force)
+    if (-not $script:catsEnabled) { return }
+    if (-not $Force -and ($script:clock.ElapsedMilliseconds - $script:lastCatFrame) -lt 150) { return }
+
+    $layout = Get-CleanerCatLayout
+    if ($null -eq $layout) {
+        Clear-CleanerCats $script:catLayout
+        $script:catLayout = $null
+        return
+    }
+    if ($null -ne $script:catLayout -and
+        ($script:catLayout.LeftX -ne $layout.LeftX -or $script:catLayout.Top -ne $layout.Top)) {
+        Clear-CleanerCats $script:catLayout
+    }
+
+    try {
+        $savedX = [Console]::CursorLeft
+        $savedY = [Console]::CursorTop
+        $savedColor = [Console]::ForegroundColor
+        $leftFrame = $script:catFrames[$script:catFrame % $script:catFrames.Count].Lines
+        $rightFrame = $script:catFrames[($script:catFrame + 2) % $script:catFrames.Count].Lines
+        for ($row = 0; $row -lt $layout.Height; $row++) {
+            [Console]::ForegroundColor = [ConsoleColor]::Cyan
+            [Console]::SetCursorPosition($layout.LeftX, $layout.Top + $row)
+            [Console]::Write($leftFrame[$row].PadRight($layout.Width))
+            [Console]::ForegroundColor = [ConsoleColor]::Magenta
+            [Console]::SetCursorPosition($layout.RightX, $layout.Top + $row)
+            [Console]::Write($rightFrame[$row].PadRight($layout.Width))
+        }
+        $script:catFrame++
+        $script:lastCatFrame = $script:clock.ElapsedMilliseconds
+        $script:catLayout = $layout
+    } catch {
+        $script:catsEnabled = $false
+    } finally {
+        try { [Console]::ForegroundColor = $savedColor } catch { }
+        try { [Console]::SetCursorPosition($savedX, $savedY) } catch { }
+    }
 }
 
 function Get-CleanerPadding {
@@ -44,10 +138,29 @@ function Get-CleanerItemNoun {
 function Write-CleanerLine {
     param([string]$Message, [ConsoleColor]$Color = [ConsoleColor]::Gray)
     if ($script:interactive) {
-        Write-Host ((Get-CleanerPadding $Message.Length) + $Message) -ForegroundColor $Color
+        try {
+            if ($Message.Length -gt 0) {
+                $padding = (Get-CleanerPadding $Message.Length).Length
+                [Console]::SetCursorPosition($padding, [Console]::CursorTop)
+            }
+            Write-Host $Message -ForegroundColor $Color
+        } catch {
+            $script:catsEnabled = $false
+            Write-Host ((Get-CleanerPadding $Message.Length) + $Message) -ForegroundColor $Color
+        }
     } else {
         Write-Output $Message
     }
+}
+
+function Clear-CleanerProgressArea {
+    $width = Get-CleanerWidth
+    $clearWidth = [Math]::Min(56, [Math]::Max(1, $width - 2))
+    $left = [Math]::Floor(($width - $clearWidth) / 2)
+    $row = [Console]::CursorTop
+    [Console]::SetCursorPosition($left, $row)
+    [Console]::Write(' ' * $clearWidth)
+    [Console]::SetCursorPosition(0, $row)
 }
 
 function Show-CleanerProgress {
@@ -66,15 +179,18 @@ function Show-CleanerProgress {
     $originalColor = [Console]::ForegroundColor
     try {
         [Console]::ForegroundColor = [ConsoleColor]::Cyan
-        [Console]::Write("`r" + (' ' * ((Get-CleanerWidth) - 1)) + "`r" + (Get-CleanerPadding $line.Length) + $line)
+        Clear-CleanerProgressArea
+        [Console]::SetCursorPosition((Get-CleanerPadding $line.Length).Length, [Console]::CursorTop)
+        [Console]::Write($line)
     } finally {
         [Console]::ForegroundColor = $originalColor
     }
+    Update-CleanerCats
 }
 
 function Clear-CleanerProgress {
     if ($script:interactive) {
-        [Console]::Write("`r" + (' ' * ((Get-CleanerWidth) - 1)) + "`r")
+        Clear-CleanerProgressArea
     }
 }
 
@@ -134,6 +250,7 @@ if ($bannerWidth -ge 28) {
 }
 Write-CleanerLine 'A quick sweep through temporary files' Gray
 Write-CleanerLine ''
+Update-CleanerCats -Force
 
 $windowsTemp = ''
 $prefetch = ''
@@ -228,7 +345,21 @@ if ($skippedStages -gt 0) {
 }
 Write-CleanerLine $divider DarkCyan
 Write-CleanerLine ''
-if (-not $Quiet -and $script:interactive) {
+$canWaitForKey = $script:interactive
+try { if ([Console]::IsInputRedirected) { $canWaitForKey = $false } } catch { $canWaitForKey = $false }
+if (-not $Quiet -and $canWaitForKey) {
     Write-CleanerLine 'PRESS ANY KEY TO CLOSE' DarkGray
-    [void][Console]::ReadKey($true)
+    Update-CleanerCats -Force
+    while ($true) {
+        try {
+            if ([Console]::KeyAvailable) {
+                [void][Console]::ReadKey($true)
+                break
+            }
+        } catch {
+            break
+        }
+        Start-Sleep -Milliseconds 150
+        Update-CleanerCats -Force
+    }
 }

@@ -12,7 +12,7 @@
 
 A small Windows batch utility that clears the contents of your user Temp folder, Windows Temp, and Windows Prefetch. It leaves the folders themselves in place. Files in use or protected by Windows may remain.
 
-The terminal shows a centered cyan display with an animated progress bar, then reports which folders were cleaned or skipped.
+The terminal shows a centered cyan display, an animated progress bar, and dancing ASCII cats when there is room. It then reports which folders were cleaned or skipped.
 
 ## Run it
 

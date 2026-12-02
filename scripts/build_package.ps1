@@ -2,6 +2,7 @@ $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
 $archivePath = Join-Path $repo 'Mr.Clean.zip'
 
+Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $readme = [IO.File]::ReadAllText((Join-Path $repo 'README.md'))
