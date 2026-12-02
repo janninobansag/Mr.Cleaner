@@ -12,6 +12,8 @@
 
 A small Windows batch utility that clears the contents of your user Temp folder, Windows Temp, and Windows Prefetch. It leaves the folders themselves in place. Files in use or protected by Windows may remain.
 
+The terminal shows a cyan status display while it works, then reports which folders were cleaned or skipped.
+
 ## Run it
 
 1. Click the download button above to save `Mr.Clean.zip`, then extract it.
@@ -27,6 +29,7 @@ The ZIP keeps this README and `create_shortcut.bat` at the top level. The cleane
 ## Files
 
 - `clean_temp.bat` — cleans `%TEMP%`, `%SystemRoot%\Temp`, and `%SystemRoot%\Prefetch`.
+- `cleaner_ui.ps1` — displays the animated status and performs the cleanup when the batch file runs.
 - `cleaner.ico` — the Windows icon, with sizes from 16 to 256 pixels.
 - `cleaner.png` — the full-size artwork and README preview.
 - `download-button.svg` — the README download graphic.

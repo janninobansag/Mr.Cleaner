@@ -28,6 +28,7 @@ try {
     $files = @(
         @{ Source = 'create_shortcut.bat'; Destination = 'create_shortcut.bat' }
         @{ Source = 'clean_temp.bat'; Destination = 'files/clean_temp.bat' }
+        @{ Source = 'cleaner_ui.ps1'; Destination = 'files/cleaner_ui.ps1' }
         @{ Source = 'cleaner.ico'; Destination = 'files/cleaner.ico' }
         @{ Source = 'cleaner.png'; Destination = 'files/cleaner.png' }
         @{ Source = 'download-button.svg'; Destination = 'files/download-button.svg' }
