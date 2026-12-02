@@ -14,13 +14,15 @@ A small Windows batch utility that clears the contents of your user Temp folder,
 
 ## Run it
 
-1. Click the download button above to save `Mr.Clean.zip`, then extract it and keep its files together.
-2. Double-click `clean_temp.bat` to clean the folders you can access.
-3. To include protected items in Windows Temp and Prefetch, right-click `clean_temp.bat` and choose **Run as administrator**.
+1. Click the download button above to save `Mr.Clean.zip`, then extract it.
+2. Open the extracted folder and double-click `create_shortcut.bat`. It creates `Mr.Cleaner.lnk` beside the README.
+3. Double-click `Mr.Cleaner.lnk` to clean the folders you can access. To include protected items in Windows Temp and Prefetch, right-click the shortcut and choose **Run as administrator**.
 
 ## Use the custom icon
 
-Windows does not let a `.bat` file carry its own icon. Double-click `create_shortcut.bat` to create `Mr.Cleaner.lnk` beside it. The shortcut opens `clean_temp.bat` and displays `cleaner.ico`. You can copy the shortcut to your desktop. If you move the project folder later, run `create_shortcut.bat` again so the shortcut points to the new location.
+Windows does not let a `.bat` file carry its own icon. The shortcut opens `clean_temp.bat` and displays `cleaner.ico`. You can copy it to your desktop. If you move the extracted folder later, run `create_shortcut.bat` again so the shortcut points to the new location.
+
+The ZIP keeps this README and `create_shortcut.bat` at the top level. The cleaner and artwork are inside `files/`.
 
 ## Files
 
