@@ -8,7 +8,9 @@ if not exist "%~dp0cleaner_ui.ps1" (
     exit /b 1
 )
 
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0cleaner_ui.ps1"
-set "result=%ERRORLEVEL%"
-if /i not "%~1"=="/quiet" pause
-exit /b %result%
+if /i "%~1"=="/quiet" (
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0cleaner_ui.ps1" -Quiet
+) else (
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0cleaner_ui.ps1"
+)
+exit /b %ERRORLEVEL%
