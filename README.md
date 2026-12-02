@@ -1,6 +1,6 @@
 # Mr.Cleaner
 
-[![Download Mr.Cleaner ZIP](https://img.shields.io/badge/Download-Mr.Cleaner%20ZIP-00B8D9?style=for-the-badge)](https://github.com/janninobansag/Mr.Cleaner/archive/refs/heads/main.zip)
+[![Download Mr.Clean ZIP](https://img.shields.io/badge/Download-Mr.Clean%20ZIP-00B8D9?style=for-the-badge)](https://github.com/janninobansag/Mr.Cleaner/raw/refs/heads/main/Mr.Clean.zip)
 
 ![Mr.Cleaner icon](cleaner.png)
 
@@ -8,7 +8,7 @@ A small Windows batch utility that clears the contents of your user Temp folder,
 
 ## Run it
 
-1. Click the download button above, extract the ZIP, and keep its files together.
+1. Click the download button above to save `Mr.Clean.zip`, then extract it and keep its files together.
 2. Double-click `clean_temp.bat` to clean the folders you can access.
 3. To include protected items in Windows Temp and Prefetch, right-click `clean_temp.bat` and choose **Run as administrator**.
 
@@ -22,5 +22,6 @@ Windows does not let a `.bat` file carry its own icon. Double-click `create_shor
 - `cleaner.ico` — the Windows icon, with sizes from 16 to 256 pixels.
 - `cleaner.png` — the full-size artwork and README preview.
 - `create_shortcut.bat` — makes the icon-bearing shortcut.
+- `Mr.Clean.zip` — the ready-to-download package linked by the button above.
 
 For unattended runs, use `clean_temp.bat /quiet` to skip the final pause.
