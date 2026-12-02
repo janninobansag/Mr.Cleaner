@@ -1,8 +1,14 @@
 # Mr.Cleaner
 
-[![Download Mr.Clean ZIP](https://img.shields.io/badge/Download-Mr.Clean%20ZIP-00B8D9?style=for-the-badge)](https://github.com/janninobansag/Mr.Cleaner/raw/refs/heads/main/Mr.Clean.zip)
+<p align="center">
+  <img src="cleaner.png" alt="Mr.Cleaner logo" width="128" height="128">
+</p>
 
-![Mr.Cleaner icon](cleaner.png)
+<p align="center">
+  <a href="https://github.com/janninobansag/Mr.Cleaner/raw/refs/heads/main/Mr.Clean.zip">
+    <img src="download-button.svg" alt="Download Mr.Clean ZIP" width="320" height="75">
+  </a>
+</p>
 
 A small Windows batch utility that clears the contents of your user Temp folder, Windows Temp, and Windows Prefetch. It leaves the folders themselves in place. Files in use or protected by Windows may remain.
 
@@ -21,6 +27,7 @@ Windows does not let a `.bat` file carry its own icon. Double-click `create_shor
 - `clean_temp.bat` — cleans `%TEMP%`, `%SystemRoot%\Temp`, and `%SystemRoot%\Prefetch`.
 - `cleaner.ico` — the Windows icon, with sizes from 16 to 256 pixels.
 - `cleaner.png` — the full-size artwork and README preview.
+- `download-button.svg` — the README download graphic.
 - `create_shortcut.bat` — makes the icon-bearing shortcut.
 - `Mr.Clean.zip` — the ready-to-download package linked by the button above.
 

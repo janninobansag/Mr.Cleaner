@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="84" viewBox="0 0 360 84" role="img" aria-labelledby="title desc">
+  <title id="title">Download Mr.Clean</title>
+  <desc id="desc">Windows ZIP download</desc>
+  <defs>
+    <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17245a"/>
+      <stop offset="1" stop-color="#0a102d"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#77faff"/>
+      <stop offset="1" stop-color="#08bfdc"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="356" height="80" rx="19" fill="url(#surface)" stroke="#35dff3" stroke-width="2"/>
+  <rect x="3" y="3" width="354" height="38" rx="18" fill="#ffffff" opacity="0.045"/>
+  <circle cx="44" cy="42" r="27" fill="url(#accent)"/>
+  <path d="M44 26v22m-9-9 9 9 9-9M33 55h22" fill="none" stroke="#0b234b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="86" y="39" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="0.3">DOWNLOAD MR.CLEAN</text>
+  <text x="87" y="60" fill="#8cecf6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="2">WINDOWS ZIP</text>
+  <path d="m331 35 7 7-7 7" fill="none" stroke="#8cecf6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
